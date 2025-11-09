@@ -1,0 +1,73 @@
+/* 기본 세팅 */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: #f7fafc;
+  color: #222;
+  line-height: 1.5;
+}
+
+/* 레이아웃 */
+header { 
+  text-align: center;
+  padding: 20px 24px; 
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+header h1 { 
+  margin: 0; 
+  font-size: 25px; 
+}
+
+main { 
+  max-width: 960px; 
+  margin: 24px auto; 
+  padding: 0 16px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;   
+    padding-top: 10px;  
+    font-size: 10px;
+    color: gray;
+}
+
+/* 컨트롤 버튼 줄 */
+#controls { 
+  display: flex; 
+  gap: 12px; 
+  flex-wrap: wrap;
+  margin-bottom: 16px; 
+}
+#controls button {
+  padding: 10px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: transform .05s ease, box-shadow .15s ease;
+}
+#controls button:hover { 
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+#controls button:active { 
+  transform: translateY(1px);
+}
+
+/* 뷰어 박스 */
+#viewer {
+  min-height: 240px;
+  display: grid; 
+  place-items: center;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 16px;
+}
+#viewer img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}

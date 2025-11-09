@@ -1,0 +1,63 @@
+<!DOCTYPE html> 
+<html lang="ko"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>심장 관상동맥 시술 전후 영상 비교</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>심장 관상동맥 시술 전후 영상 비교</h1>
+    </header>
+
+    <main>
+        <div id="controls">
+            <button id="btn1">시술 전</button>
+            <button id="btn2">시술 후</button>
+        </div>
+
+        <div id="viewer">
+            <img id="mainImage" src="a/before.png" alt="시술 전 영상">
+            <p id="caption">시술 전: Calcific LAD</p>
+        </div>
+    </main>
+
+    <script>
+        const btnBefore = document.getElementById("btn1")
+        const btnAfter = document.getElementById("btn2")
+        const mainImage = document.getElementById("mainImage")
+        const caption = document.getElementById("caption")
+
+        function setImage(src, text){
+            const test = new Image();
+    // 캐시 때문에 안 바뀌는 상황 대비용 쿼리 파라미터
+            const bust = src + "?v=" + Date.now();
+
+            test.onload = () => {
+                mainImage.src = bust;          // ✅ 로드 성공한 경우에만 교체
+                caption.textContent = text;
+            };
+            test.onerror = () => {
+                caption.textContent = `이미지 로드 실패: ${src}`;
+                console.error("이미지를 못 찾음:", src);
+            };
+            test.src = src;                  // 실제 존재 여부 확인은 원래 경로로
+            }
+
+        btnBefore.addEventListener("click",()=>{
+            mainImage.src = "a/before.png";
+            caption.textContent = "시술 전: Calcific LAD"
+        });
+
+        btnAfter.addEventListener("click",()=>{
+            mainImage.src = "a/after.png";
+            caption.textContent = "시술 후: TIMI III Flow"
+        });
+    </script>
+    <footer>
+        <p> 자료 출처: <a href="https://www.apollohospitals.com/ko/calcific-plaque-acute-mi-too-hard-break" target="_blank">Apollo HOSPITALS</a></p>
+    </footer>
+</body>
+</html>
